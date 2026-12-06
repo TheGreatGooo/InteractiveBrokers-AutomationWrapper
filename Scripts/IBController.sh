@@ -367,11 +367,7 @@ if [[ ! -n "$java_path" ]]; then
 	fi
 
 	if [[ "$system_java" ]]; then
-		if [[ $($system_java -XshowSettings:properties -version 2>&1) == *"Java(TM) SE Runtime Environment"* ]]; then
-			java_path=$(dirname $(which $system_java))
-		else
-			>&2 echo "System java $system_java is not from Oracle, won't use it"
-		fi
+		java_path=$(dirname $(which $system_java))
 	fi
 fi
 
