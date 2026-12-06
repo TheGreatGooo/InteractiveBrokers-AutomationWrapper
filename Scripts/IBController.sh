@@ -317,7 +317,8 @@ while read line; do
 		((index++))
 	fi
 done < <( cat "$vmoptions_source" )
-
+vm_options[$index]="--add-opens=java.desktop/javax.swing=ALL-UNNAMED"
+((index++))
 java_vm_options=${vm_options[*]}
 echo -e "Java VM Options=$java_vm_options"
 echo
